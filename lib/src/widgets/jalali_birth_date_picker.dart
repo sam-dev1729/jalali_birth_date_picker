@@ -8,6 +8,7 @@ import '../models/jalali.dart';
 import '../models/jalali_date_result.dart';
 import '../theme/jalali_date_picker_theme.dart';
 import 'jalali_calendar_grid.dart';
+import 'jalali_month_year_picker.dart';
 
 /// ویجت inline انتخاب تاریخ تولد شمسی.
 class JalaliBirthDatePicker extends StatefulWidget {
@@ -20,6 +21,7 @@ class JalaliBirthDatePicker extends StatefulWidget {
     this.usePersianDigits = true,
     this.theme,
     this.today,
+    this.enableMonthYearPicker = true,
   })  : assert(minAge >= 0),
         assert(maxAge >= minAge, 'maxAge must be >= minAge');
 
@@ -30,6 +32,9 @@ class JalaliBirthDatePicker extends StatefulWidget {
   final bool usePersianDigits;
   final JalaliDatePickerTheme? theme;
   final Jalali? today;
+
+  /// اگر true باشد، با لمس عنوان ماه/سال، انتخابگر ماه و سال باز می‌شود.
+  final bool enableMonthYearPicker;
 
   @override
   State<JalaliBirthDatePicker> createState() => _JalaliBirthDatePickerState();
@@ -86,13 +91,47 @@ class _JalaliBirthDatePickerState extends State<JalaliBirthDatePicker> {
     });
   }
 
+  Future<void> _pickMonthYear() async {
+    final firstYear = _firstSelectable.year < _displayMonth.year
+        ? _firstSelectable.year
+        : _displayMonth.year;
+    final lastYear = _lastSelectable.year > _displayMonth.year
+        ? _lastSelectable.year
+        : _displayMonth.year;
+
+    final picked = await showJalaliMonthYearPicker(
+      context: context,
+      initialMonth: _displayMonth,
+      firstYear: firstYear,
+      lastYear: lastYear,
+      usePersianDigits: widget.usePersianDigits,
+      theme: widget.theme,
+      today: _today,
+    );
+    if (picked == null || !mounted) return;
+    setState(() => _displayMonth = picked.firstDayOfMonth);
+  }
+
   @override
   Widget build(BuildContext context) {
     final t = JalaliDatePickerTheme.of(context).merge(widget.theme);
-    final monthName = jalaliMonthNames[_displayMonth.month - 1];
-    final yearText = widget.usePersianDigits
-        ? toPersianDigits(_displayMonth.year.toString())
-        : _displayMonth.year.toString();
+
+    final header = Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        IconButton(
+          icon: Icon(Icons.chevron_right, color: t.navigationIconColor),
+          onPressed: _prevMonth,
+          tooltip: 'ماه قبل',
+        ),
+        _headerTitle(t),
+        IconButton(
+          icon: Icon(Icons.chevron_left, color: t.navigationIconColor),
+          onPressed: _nextMonth,
+          tooltip: 'ماه بعد',
+        ),
+      ],
+    );
 
     return Container(
       decoration: BoxDecoration(
@@ -103,22 +142,7 @@ class _JalaliBirthDatePickerState extends State<JalaliBirthDatePicker> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              IconButton(
-                icon: Icon(Icons.chevron_right, color: t.navigationIconColor),
-                onPressed: _prevMonth,
-                tooltip: 'ماه قبل',
-              ),
-              Text('$monthName $yearText', style: t.monthYearTextStyle),
-              IconButton(
-                icon: Icon(Icons.chevron_left, color: t.navigationIconColor),
-                onPressed: _nextMonth,
-                tooltip: 'ماه بعد',
-              ),
-            ],
-          ),
+          header,
           JalaliCalendarGrid(
             displayMonth: _displayMonth,
             selected: _selected,
@@ -133,6 +157,25 @@ class _JalaliBirthDatePickerState extends State<JalaliBirthDatePicker> {
       ),
     );
   }
+
+  Widget _headerTitle(JalaliDatePickerTheme t) {
+    final monthName = jalaliMonthNames[_displayMonth.month - 1];
+    final yearText = widget.usePersianDigits
+        ? toPersianDigits(_displayMonth.year.toString())
+        : _displayMonth.year.toString();
+
+    final title = InkWell(
+      onTap: widget.enableMonthYearPicker ? _pickMonthYear : null,
+      borderRadius: t.borderRadius,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+        child: Text('$monthName $yearText', style: t.monthYearTextStyle),
+      ),
+    );
+
+    if (!widget.enableMonthYearPicker) return title;
+    return Tooltip(message: 'انتخاب ماه و سال', child: title);
+  }
 }
 
 /// نمایش [JalaliBirthDatePicker] در یک دیالوگ با دکمه‌های «انصراف» و «تایید».
@@ -144,6 +187,7 @@ Future<JalaliDateResult?> showJalaliBirthDatePicker({
   bool usePersianDigits = true,
   JalaliDatePickerTheme? theme,
   Jalali? today,
+  bool enableMonthYearPicker = true,
 }) {
   JalaliDateResult? result;
   return showDialog<JalaliDateResult>(
@@ -163,6 +207,7 @@ Future<JalaliDateResult?> showJalaliBirthDatePicker({
                 usePersianDigits: usePersianDigits,
                 theme: theme,
                 today: today,
+                enableMonthYearPicker: enableMonthYearPicker,
               ),
               const SizedBox(height: 8),
               Row(

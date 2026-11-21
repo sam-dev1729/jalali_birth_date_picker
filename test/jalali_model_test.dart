@@ -172,6 +172,47 @@ void main() {
     });
   });
 
+  group('addMonths', () {
+    test('حالت ساده', () {
+      final j = Jalali(1403, 5, 12);
+      expect(j.addMonths(1), Jalali(1403, 6, 12));
+      expect(j.addMonths(-1), Jalali(1403, 4, 12));
+      expect(j.addMonths(0), j);
+    });
+
+    test('عبور از مرز سال (جلو)', () {
+      expect(Jalali(1403, 11, 15).addMonths(2), Jalali(1404, 1, 15));
+      expect(Jalali(1403, 1, 1).addMonths(12), Jalali(1404, 1, 1));
+      expect(Jalali(1403, 6, 31).addMonths(7), Jalali(1404, 1, 31));
+    });
+
+    test('عبور از مرز سال (عقب)', () {
+      expect(Jalali(1403, 1, 15).addMonths(-1), Jalali(1402, 12, 15));
+      expect(Jalali(1403, 1, 1).addMonths(-12), Jalali(1402, 1, 1));
+    });
+
+    test('clamp روز در ماه کوتاه‌تر', () {
+      expect(Jalali(1403, 6, 31).addMonths(1), Jalali(1403, 7, 30));
+      expect(Jalali(1403, 1, 31).addMonths(1), Jalali(1403, 2, 31));
+      expect(Jalali(1403, 11, 30).addMonths(1), Jalali(1403, 12, 30));
+    });
+
+    test('اسفند ۳۰ در سال غیرکبیسه clamp می‌شود', () {
+      expect(Jalali(1403, 12, 30).addMonths(12), Jalali(1404, 12, 29));
+    });
+
+    test('افزودن ماه‌های زیاد (رفت و برگشت)', () {
+      final j = Jalali(1370, 5, 12);
+      final forward = j.addMonths(24);
+      expect(forward, Jalali(1372, 5, 12));
+      expect(forward.addMonths(-24), j);
+    });
+
+    test('خروج از بازهٔ پشتیبانی → RangeError', () {
+      expect(() => Jalali(1403, 1, 1).addMonths(30000), throwsRangeError);
+    });
+  });
+
   group('addDays', () {
     test('صفر → همان تاریخ', () {
       final d = Jalali(1403, 5, 12);

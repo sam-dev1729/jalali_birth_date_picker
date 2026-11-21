@@ -65,8 +65,8 @@ void main() {
   });
 
   testWidgets('روز انتخاب‌شده با تم متمایز نمایش داده می‌شود', (tester) async {
-    final theme = JalaliDatePickerTheme(
-      selectedDayColor: const Color(0xFFFF0000),
+    const theme = JalaliDatePickerTheme(
+      selectedDayColor: Color(0xFFFF0000),
     );
     await tester.pumpWidget(_wrap(
       JalaliCalendarGrid(

@@ -91,6 +91,19 @@ class Jalali implements Comparable<Jalali> {
     return Jalali(ny, month, day > maxDay ? maxDay : day);
   }
 
+  /// افزودن/کاهش ماه با clamp کردن روز در صورت کوتاه‌تر بودن ماه مقصد.
+  ///
+  /// مثال: `1403/06/31` با `addMonths(1)` می‌شود `1403/07/30` چون مهر
+  /// ۳۰ روز دارد. محاسبه روی «شمارهٔ ماه مطلق» انجام می‌شود تا سال و
+  /// ماه هم‌زمان درست جابه‌جا شوند.
+  Jalali addMonths(int months) {
+    final total = year * 12 + (month - 1) + months;
+    final ny = (total / 12).floor();
+    final nm = total - ny * 12 + 1;
+    final maxDay = jalaliMonthLength(ny, nm);
+    return Jalali(ny, nm, day > maxDay ? maxDay : day);
+  }
+
   /// افزودن/کاهش روز. مقادیر منفی هم پشتیبانی می‌شوند.
   ///
   /// پیچیدگی O(|days|) است — برای حرکت‌های کوتاه در ویجت تقویم کاملاً

@@ -52,3 +52,6 @@ Thumbs.db
 example/.dart_tool/
 example/build/
 example/pubspec.lock
+
+# Local scratch copies (not part of the package)
+xai/
