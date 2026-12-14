@@ -15,7 +15,7 @@ Widget _wrap(Widget child) {
 }
 
 void main() {
-  testWidgets('سه ستون سال، ماه و روز رندر می‌شوند', (tester) async {
+  testWidgets('سه ستون روز، ماه و سال رندر می‌شوند', (tester) async {
     await tester.pumpWidget(_wrap(
       JalaliDateWheelPicker(
         onChanged: (_) {},
@@ -31,6 +31,25 @@ void main() {
     expect(find.text('1400'), findsOneWidget);
     expect(find.text('مرداد'), findsOneWidget);
     expect(find.text('12'), findsOneWidget);
+  });
+
+  testWidgets('ترتیب ستون‌ها از راست به چپ روز، ماه، سال است', (tester) async {
+    await tester.pumpWidget(_wrap(
+      JalaliDateWheelPicker(
+        onChanged: (_) {},
+        initialDate: Jalali(1400, 5, 12),
+        today: Jalali(1403, 8, 1),
+        minAge: 0,
+        usePersianDigits: false,
+      ),
+    ));
+    await tester.pumpAndSettle();
+
+    final dayX = tester.getCenter(find.text('12')).dx;
+    final monthX = tester.getCenter(find.text('مرداد')).dx;
+    final yearX = tester.getCenter(find.text('1400')).dx;
+    expect(dayX, greaterThan(monthX));
+    expect(monthX, greaterThan(yearX));
   });
 
   testWidgets('ارقام فارسی در ستون‌ها', (tester) async {
@@ -97,7 +116,7 @@ void main() {
     await tester.pumpAndSettle();
 
     await tester.drag(
-      find.byType(ListWheelScrollView).at(0),
+      find.byType(ListWheelScrollView).at(2),
       const Offset(0, -40),
     );
     await tester.pumpAndSettle();
@@ -144,7 +163,7 @@ void main() {
     await tester.pumpAndSettle();
 
     await tester.drag(
-      find.byType(ListWheelScrollView).at(0),
+      find.byType(ListWheelScrollView).at(2),
       const Offset(0, -4000),
     );
     await tester.pumpAndSettle();
@@ -167,7 +186,7 @@ void main() {
     await tester.pumpAndSettle();
 
     await tester.drag(
-      find.byType(ListWheelScrollView).at(0),
+      find.byType(ListWheelScrollView).at(2),
       const Offset(0, 4000),
     );
     await tester.pumpAndSettle();

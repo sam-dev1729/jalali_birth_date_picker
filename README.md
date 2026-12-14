@@ -8,7 +8,7 @@ A dependency-free Jalali (Persian) birth date picker for Flutter registration fo
 - 🔁 **Dual output** — every selection yields both a `Jalali` (for display) and a `DateTime` (for your backend).
 - 📝 **Real `FormField`** — works with `Form`, `validator`, and `TextFormField`-style layouts.
 - 🖐️ **Manual entry** — type the date with Persian/Arabic digits; separators are added automatically.
-- 🎡 **Wheel picker** — a year/month/day column picker for fast jumps across decades.
+- 🎡 **Wheel picker** — a day/month/year column picker for fast jumps across decades.
 - 🗓️ **Month/year jump** — tap the header of the calendar to skip to any year.
 - 🧾 **Age helpers & widgets** — `computeAge`, `formatAge`, `JalaliAgeLabel`, and a summary card.
 - 📱 **Dialog *and* bottom sheet** helpers.
@@ -24,7 +24,7 @@ A dependency-free Jalali (Persian) birth date picker for Flutter registration fo
 
 ```yaml
 dependencies:
-  jalali_birth_date_picker: ^0.2.1
+  jalali_birth_date_picker: ^0.2.2
 ```
 
 ## Quick start
@@ -74,7 +74,7 @@ JalaliBirthDatePicker(
 | --- | --- |
 | `JalaliBirthDateFormField` | Drop-in field in a `Form`, opens the calendar dialog. |
 | `JalaliBirthDatePicker` | Calendar grid rendered inline (tap the header to jump months/years). |
-| `JalaliDateWheelPicker` | Year / month / day columns — fast for decades of scrolling. |
+| `JalaliDateWheelPicker` | Day / month / year columns — fast for decades of scrolling. |
 | `JalaliBirthDateInput` | Manual typing with Persian/Arabic digit normalization. |
 | `JalaliMonthYearPicker` | Standalone month + year selector. |
 | `JalaliBirthDateCard` | Read-only summary with date, age, and an edit action. |
@@ -128,7 +128,7 @@ Inline picker (no dialog). Same age validation, plus:
 
 ### `JalaliDateWheelPicker`
 
-Three columns — year, month, day — restricted to the age range.
+Three columns — day, month, year — restricted to the age range.
 
 ```dart
 JalaliDateWheelPicker(

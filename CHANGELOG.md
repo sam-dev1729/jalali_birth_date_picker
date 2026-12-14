@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.2.2 — Day-first wheel picker
+
+### Changed
+- `JalaliDateWheelPicker` now shows the columns in the order **day, month, year**
+  (right to left), matching the usual Persian birth-date reading order.
+  `showJalaliDateWheelPicker` and the wheel variant of
+  `showJalaliBirthDateSheet` use the same order.
+- The example app now applies RTL direction to dialogs and bottom sheets.
+- The README screenshot now uses an absolute URL so it renders on pub.dev.
+
+### Fixed
+- Updated the wheel-picker screenshot to show the new column order.
+
 ## 0.2.1 — Screenshots on pub.dev
 
 ### Added

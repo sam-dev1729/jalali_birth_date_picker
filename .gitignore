@@ -58,3 +58,6 @@ xai/
 
 # Local Gradle cache (not part of the package)
 .gradle-home/
+
+# Raw screenshots captured from a physical device (not part of the package)
+screenshots/device/

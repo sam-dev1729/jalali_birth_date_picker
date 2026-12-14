@@ -530,7 +530,7 @@ class _WheelDialogScreen extends StatelessWidget {
             const _Header(
               icon: Icons.view_week_rounded,
               title: 'انتخاب سریع تاریخ تولد',
-              subtitle: 'سال، ماه و روز را با یک اسکرول انتخاب کنید',
+              subtitle: 'روز، ماه و سال را با یک اسکرول انتخاب کنید',
             ),
             Expanded(
               child: Padding(

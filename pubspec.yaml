@@ -3,7 +3,7 @@ description: >-
   A dependency-free Jalali (Persian) birth date picker for Flutter
   registration forms, with age validation, wheel picker, manual entry,
   age display, and dual Jalali/Gregorian output.
-version: 0.2.1
+version: 0.2.2
 homepage: https://github.com/sam-dev1729/jalali_birth_date_picker
 repository: https://github.com/sam-dev1729/jalali_birth_date_picker
 issue_tracker: https://github.com/sam-dev1729/jalali_birth_date_picker/issues
@@ -17,7 +17,7 @@ topics:
 screenshots:
   - description: Inline Jalali birth date picker with age validation and Persian digits.
     path: screenshots/01_calendar_picker.png
-  - description: Wheel picker dialog for fast year, month, and day selection.
+  - description: Wheel picker dialog for fast day, month, and year selection.
     path: screenshots/02_wheel_picker.png
   - description: Manual date entry with automatic separators, Persian digits, and an age label.
     path: screenshots/03_manual_input.png

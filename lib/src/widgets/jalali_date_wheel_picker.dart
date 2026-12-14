@@ -11,7 +11,7 @@ import '../theme/jalali_date_picker_theme.dart';
 
 /// انتخابگر ستونی (wheel) تاریخ تولد شمسی.
 ///
-/// سه ستون «سال | ماه | روز» از راست به چپ. برای انتخاب تاریخ تولد مناسب‌تر
+/// سه ستون «روز | ماه | سال» از راست به چپ. برای انتخاب تاریخ تولد مناسب‌تر
 /// از گرید است، چون پرش چند دهه‌ای فقط با یک اسکرول انجام می‌شود.
 ///
 /// رفتار:
@@ -186,16 +186,16 @@ class _JalaliDateWheelPickerState extends State<JalaliDateWheelPicker> {
             Row(
               children: [
                 Expanded(
-                  flex: 4,
+                  flex: 3,
                   child: _wheel(
-                    controller: _yearController,
-                    itemCount: yearCount,
-                    selectedIndex: _selected.year - _firstYear,
-                    label: (i) => _digits('${_firstYear + i}'),
+                    controller: _dayController,
+                    itemCount: daysInMonth,
+                    selectedIndex: _selected.day - 1,
+                    label: (i) => _digits('${i + 1}'),
                     onIndexChanged: (i) => _applyParts(
-                      _firstYear + i,
+                      _selected.year,
                       _selected.month,
-                      _selected.day,
+                      i + 1,
                     ),
                     theme: t,
                   ),
@@ -216,16 +216,16 @@ class _JalaliDateWheelPickerState extends State<JalaliDateWheelPicker> {
                   ),
                 ),
                 Expanded(
-                  flex: 3,
+                  flex: 4,
                   child: _wheel(
-                    controller: _dayController,
-                    itemCount: daysInMonth,
-                    selectedIndex: _selected.day - 1,
-                    label: (i) => _digits('${i + 1}'),
+                    controller: _yearController,
+                    itemCount: yearCount,
+                    selectedIndex: _selected.year - _firstYear,
+                    label: (i) => _digits('${_firstYear + i}'),
                     onIndexChanged: (i) => _applyParts(
-                      _selected.year,
+                      _firstYear + i,
                       _selected.month,
-                      i + 1,
+                      _selected.day,
                     ),
                     theme: t,
                   ),
