@@ -9,8 +9,14 @@ OpenID Connect (OIDC) tokens issued by GitHub.
 
 | Workflow | File | Trigger | What it does |
 | --- | --- | --- | --- |
-| CI | `.github/workflows/ci.yml` | Push to `main`, pull requests, manual dispatch | Installs Flutter stable, runs `flutter analyze` and `flutter test`. |
+| CI | `.github/workflows/ci.yml` | Push to `main`, pull requests, manual dispatch | Installs Flutter 3.44.7, runs `flutter analyze` and `flutter test`. |
 | Publish to pub.dev | `.github/workflows/publish.yml` | Push of a `vX.Y.Z` tag | Runs analyze and tests (and checks that the tag matches the pubspec version), then publishes to pub.dev using the Dart team's reusable workflow. |
+
+The analyze and test steps pin Flutter to 3.44.7. Newer Flutter releases
+(3.47+) deprecate `package:flutter/material.dart` in favor of
+`package:material_ui/material_ui.dart`, and those info-level diagnostics make
+`flutter analyze` fail. Migrate the Material imports and raise the pinned
+version when upgrading Flutter.
 
 ## One-time setup
 
