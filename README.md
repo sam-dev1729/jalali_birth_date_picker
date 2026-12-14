@@ -1,5 +1,7 @@
 # jalali_birth_date_picker
 
+[![CI](https://github.com/sam-dev1729/jalali_birth_date_picker/actions/workflows/ci.yml/badge.svg)](https://github.com/sam-dev1729/jalali_birth_date_picker/actions/workflows/ci.yml)
+
 A dependency-free Jalali (Persian) birth date picker for Flutter registration forms. Built for the case that most Persian date pickers ignore: **collecting a birth date with age validation**.
 
 - 🎂 **Age validation built-in** — pass `minAge: 18` and `maxAge: 100`; disabled dates are handled for you.
