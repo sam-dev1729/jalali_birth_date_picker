@@ -63,6 +63,10 @@ checks `v<version>`), and the tag pattern on pub.dev must match `v{{version}}`.
 Pre-release versions such as `0.3.0-beta.1` need an extended tag filter in
 `.github/workflows/publish.yml` (the current filter only matches `vX.Y.Z`).
 
+When embedding images in `README.md`, use absolute URLs (for example a
+`raw.githubusercontent.com` link). Pub.dev does not resolve relative image
+paths from the package archive.
+
 ## Manual fallback
 
 Manual publishing still works if Actions are unavailable. On a machine where
