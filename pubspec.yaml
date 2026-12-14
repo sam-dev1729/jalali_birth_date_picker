@@ -4,7 +4,6 @@ description: >-
   registration forms, with age validation, wheel picker, manual entry,
   age display, and dual Jalali/Gregorian output.
 version: 0.2.1
-publish_to: https://pub.dev
 homepage: https://github.com/sam-dev1729/jalali_birth_date_picker
 repository: https://github.com/sam-dev1729/jalali_birth_date_picker
 issue_tracker: https://github.com/sam-dev1729/jalali_birth_date_picker/issues
