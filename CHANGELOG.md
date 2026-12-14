@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.1 — Screenshots on pub.dev
+
+### Added
+- Widget screenshots for the calendar picker, wheel picker, manual input, form
+  validation, birth date card, month/year picker, and bottom sheet. They are
+  listed under `screenshots:` in `pubspec.yaml` and shown in the pub.dev gallery.
+
 ## 0.2.0 — Widgets, manual input, and age helpers
 
 ### Added

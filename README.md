@@ -14,13 +14,15 @@ A dependency-free Jalali (Persian) birth date picker for Flutter registration fo
 - 📦 **Zero dependencies** — no `intl`, no `shamsi_date`, no native code.
 - 🧪 **Tested** — 220+ unit and widget tests, including a full round-trip over Jalali years 1300–1450.
 
+![Jalali birth date picker](screenshots/01_calendar_picker.png)
+
 ---
 
 ## Install
 
 ```yaml
 dependencies:
-  jalali_birth_date_picker: ^0.2.0
+  jalali_birth_date_picker: ^0.2.1
 ```
 
 ## Quick start

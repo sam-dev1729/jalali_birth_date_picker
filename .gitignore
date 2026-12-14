@@ -55,3 +55,6 @@ example/pubspec.lock
 
 # Local scratch copies (not part of the package)
 xai/
+
+# Local Gradle cache (not part of the package)
+.gradle-home/
